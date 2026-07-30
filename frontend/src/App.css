@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&family=EB+Garamond:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons+Outlined');
+
+:root {
+  --color-primary: #061b0e;
+  --color-primary-container: #1b3022;
+  --color-secondary: #94492c;
+  --color-secondary-fixed: #ffdbcf;
+  --color-secondary-fixed-dim: #ffb59b;
+  --color-surface: #fbf9f4;
+  --color-surface-container-low: #f5f3ee;
+  --color-surface-container-high: #eae8e3;
+  --color-on-surface: #1b1c19;
+  --color-on-surface-variant: #434843;
+  --color-tertiary-fixed: #dae8be;
+  --color-on-tertiary-fixed-variant: #3f4b2c;
+  --color-outline: #737973;
+  --color-outline-variant: #c3c8c1;
+  --color-on-primary: #ffffff;
+  --color-on-secondary-fixed: #380d00;
+  --color-on-secondary-fixed-variant: #763217;
+  --font-display: 'EB Garamond', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,
+body,
+#root{
+  width:100%;
+  min-height:100%;
+}
+
+body{
+  margin:0;
+  overflow-x:hidden;
+  background:var(--color-surface);
+  color:var(--color-on-surface);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+}
+
+.material-icons-outlined{
+  font-size:24px;
+  vertical-align:middle;
+}

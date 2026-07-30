@@ -1,0 +1,407 @@
+/* src/pages/OurStory.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=EB+Garamond:wght@400;500;600;700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.our-story {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background: #fbf9f4;
+    color: #1b1c19;
+    min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+
+.story-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 24px 48px;
+    background: rgba(251, 249, 244, 0.9);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: "EB Garamond", serif;
+    font-size: 2rem;
+    font-style: italic;
+    font-weight: 600;
+    color: #1b3022;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #434843;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #1b3022;
+}
+
+.header-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.header-icons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #1b3022;
+    padding: 8px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.header-icons button:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* ================= MAIN ================= */
+
+main {
+    padding-top: 120px;
+}
+
+/* ================= HERO ================= */
+
+.hero-section {
+    max-width: 1280px;
+    margin: auto;
+    padding: 0 24px 100px;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero-content h1 {
+    font-family: "EB Garamond", serif;
+    font-size: 72px;
+    line-height: 1.1;
+    color: #1b3022;
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.hero-content p {
+    font-size: 20px;
+    color: #434843;
+    line-height: 1.7;
+}
+
+.hero-image {
+    width: 100%;
+    height: 720px;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(77, 100, 83, 0.1);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ================= MISSION ================= */
+
+.mission-section {
+    background: #f5f3ee;
+    padding: 100px 0;
+}
+
+.mission-grid {
+    max-width: 1280px;
+    margin: auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.mission-image {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(77, 100, 83, 0.1);
+}
+
+.mission-image img {
+    width: 100%;
+    height: 700px;
+    object-fit: cover;
+}
+
+.section-label {
+    color: #4d6453;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.mission-content h2 {
+    font-family: "EB Garamond", serif;
+    font-size: 56px;
+    color: #1b3022;
+    margin: 20px 0 30px;
+}
+
+.mission-content p {
+    font-size: 18px;
+    color: #434843;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* ================= FOUNDERS ================= */
+
+.founders-section {
+    max-width: 1280px;
+    margin: auto;
+    padding: 120px 24px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-family: "EB Garamond", serif;
+    font-size: 56px;
+    color: #1b3022;
+}
+
+.founders-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+}
+
+.founder-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(77, 100, 83, 0.08);
+    transition: 0.3s;
+}
+
+.founder-card:hover {
+    transform: translateY(-5px);
+}
+
+.large {
+    grid-column: span 7;
+}
+
+.reverse {
+    grid-column: span 8;
+    flex-direction: row-reverse;
+}
+
+.founder-image {
+    flex: 1;
+}
+
+.founder-image img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.founder-content {
+    flex: 1;
+}
+
+.founder-content.right {
+    text-align: right;
+}
+
+.founder-content h3 {
+    font-family: "EB Garamond", serif;
+    font-size: 36px;
+    color: #1b3022;
+}
+
+.founder-content span {
+    display: block;
+    color: #4d6453;
+    margin: 10px 0 20px;
+    font-weight: 600;
+}
+
+.founder-content p {
+    color: #434843;
+    line-height: 1.8;
+}
+
+/* ================= QUOTE ================= */
+
+.quote-card {
+    grid-column: span 5;
+    background: #242f13;
+    border-radius: 20px;
+    padding: 50px;
+    color: #dae8be;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+}
+
+.quote-card p {
+    font-family: "EB Garamond", serif;
+    font-size: 34px;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+/* ================= PLANT CARD ================= */
+
+.plant-card {
+    grid-column: span 4;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(77, 100, 83, 0.08);
+}
+
+.plant-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ================= FOOTER ================= */
+
+.story-footer {
+    background: #f0eee9;
+    padding: 70px 24px;
+}
+
+.footer-grid {
+    max-width: 1280px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-grid h3 {
+    font-family: "EB Garamond", serif;
+    font-size: 32px;
+    color: #1b3022;
+    margin-bottom: 20px;
+}
+
+.footer-grid p,
+.footer-grid a {
+    display: block;
+    text-decoration: none;
+    color: #434843;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.footer-grid a:hover {
+    color: #94492c;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+
+    .mission-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .founders-grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .large,
+    .reverse,
+    .quote-card,
+    .plant-card {
+        grid-column: auto;
+    }
+
+    .founder-card,
+    .reverse {
+        flex-direction: column;
+    }
+
+    .founder-content.right {
+        text-align: left;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .mission-content h2,
+    .section-title h2 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .story-header {
+        padding: 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .desktop-only {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-image {
+        height: 400px;
+    }
+
+    .mission-image img {
+        height: 400px;
+    }
+
+    .quote-card p {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,154 @@
+.featured-section {
+  padding: 64px 0;
+  background-color: var(--color-surface-container-low);
+  border-top-left-radius: 80px;
+  border-top-right-radius: 80px;
+}
+
+.section-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: var(--color-primary);
+}
+
+.section-subtitle {
+  color: var(--color-on-surface-variant);
+  margin-top: 8px;
+}
+
+.view-all-desktop {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.view-all-desktop:hover { color: var(--color-secondary); }
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+.product-card {
+  cursor: pointer;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  background-color: var(--color-surface);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 6px -1px rgba(6, 27, 14, 0.05);
+  transition: all 0.3s;
+}
+
+.product-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.7s;
+}
+
+.product-card:hover .image-wrapper {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(6, 27, 14, 0.1);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px;
+  background-color: rgba(251, 249, 244, 0.8);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  color: var(--color-on-surface-variant);
+  transition: all 0.3s;
+}
+
+.favorite-btn:hover {
+  color: #ba1a1a;
+  background-color: #ffdad6;
+}
+
+.tag-container {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.plant-tag {
+  background-color: var(--color-tertiary-fixed);
+  color: var(--color-on-tertiary-fixed-variant);
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.product-info {
+  text-align: center;
+}
+
+.product-info h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.price { font-weight: 600; color: var(--color-on-surface-variant); }
+.dot { width: 4px; height: 4px; background-color: var(--color-outline-variant); border-radius: 50%; }
+.size { color: var(--color-outline); font-size: 14px; }
+.mobile-footer-action { display: none; }
+
+@media (max-width: 768px) {
+  .view-all-desktop { display: none; }
+  .mobile-footer-action { display: block; margin-top: 40px; }
+  .view-all-mobile {
+    display: block;
+    text-align: center;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 8px 0;
+    border-radius: 9999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+}

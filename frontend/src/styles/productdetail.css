@@ -1,0 +1,213 @@
+.detail-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 140px 24px 64px;
+  min-height: 100vh;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xxl);
+  align-items: start;
+}
+
+.detail-image-section {
+  position: sticky;
+  top: 120px;
+}
+
+.detail-main-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--border-radius-xl);
+  object-fit: cover;
+  background-color: var(--color-surface-container-low);
+  box-shadow: 0 6px 24px -8px rgba(6, 27, 14, 0.06);
+}
+
+.detail-info-section {
+  padding-top: var(--spacing-md);
+}
+
+.detail-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: var(--color-tertiary-fixed);
+  color: var(--color-on-tertiary-fixed-variant);
+  border-radius: var(--border-radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-md);
+}
+
+.detail-name {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.2;
+}
+
+.detail-common-name {
+  font-size: 16px;
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--spacing-lg);
+  font-style: italic;
+}
+
+.detail-price-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.detail-price {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.detail-size-badge {
+  padding: 4px 12px;
+  background-color: var(--color-surface-container-high);
+  border-radius: var(--border-radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+}
+
+.detail-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.detail-section h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.detail-attributes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.detail-attribute {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--border-radius-lg);
+}
+
+.detail-attribute .material-symbols-outlined {
+  font-size: 24px;
+  color: var(--color-primary);
+}
+
+.detail-attribute-label {
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-attribute-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.detail-quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.detail-quantity label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+}
+
+.detail-add-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 16px var(--spacing-xl);
+  border: none;
+  border-radius: var(--border-radius-full);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 10px 15px -3px rgba(6, 27, 14, 0.2);
+  font-family: var(--font-body);
+  text-decoration: none;
+}
+
+.detail-add-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(6, 27, 14, 0.3);
+}
+
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: var(--spacing-lg);
+  transition: color 0.2s;
+}
+
+.detail-back:hover {
+  color: var(--color-primary);
+}
+
+.detail-loading {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--color-on-surface-variant);
+}
+
+@media (max-width: 768px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .detail-image-section {
+    position: static;
+  }
+  .detail-name {
+    font-size: 28px;
+  }
+  .detail-price {
+    font-size: 26px;
+  }
+  .detail-attributes {
+    grid-template-columns: 1fr;
+  }
+}

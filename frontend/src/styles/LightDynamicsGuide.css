@@ -1,0 +1,607 @@
+/* --- Design Tokens (Light Dynamics Specific) --- */
+:root {
+  --surface-cream: #fbf9f4;
+  --surface-container-low: #f5f3ee;
+  --surface-container-lowest: #ffffff;
+  --surface-container-high: #eae8e3;
+  --deep-forest: #061b0e;
+  --deep-forest-rgb: 6, 27, 14;
+  --sage-highlight: #dae8be;
+  --terracotta-accent: #94492c;
+  --on-surface: #1b1c19;
+  --on-surface-variant: #434843;
+  --outline-variant: #c3c8c1;
+  --surface-variant: #e4e2dd;
+  --primary-container: #1b3022;
+  
+  --font-serif: 'EB Garamond', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  
+  --max-w: 1280px;
+}
+
+/* --- Layout --- */
+.light-layout {
+  background-color: var(--surface-cream);
+  color: var(--deep-forest);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  padding-top: 80px; /* Offset for fixed nav */
+}
+
+/* --- Selection Colors --- */
+.light-layout ::selection {
+  background-color: var(--sage-highlight);
+  color: var(--deep-forest);
+}
+
+/* --- Typography --- */
+.light-layout h1, 
+.light-layout h2, 
+.light-layout h3, 
+.light-layout h4,
+.light-layout h5 {
+  font-family: var(--font-serif);
+}
+
+.font-display-lg {
+  font-family: var(--font-serif);
+  font-size: 40px; /* Mobile size */
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--surface-cream);
+}
+
+.font-headline-lg {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.font-headline-md {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.font-body-lg {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.font-body-md {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.font-label-md {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* --- Hero Section --- */
+.light-hero {
+  position: relative;
+  height: 90vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.light-hero-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.light-hero-bg {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.light-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(6, 27, 14, 0.4);
+}
+
+.light-hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  width: 100%;
+}
+
+.light-hero-content-inner {
+  max-width: 768px;
+}
+
+.light-hero-kicker {
+  color: var(--sage-highlight);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  display: block;
+}
+
+.begin-masterclass-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--surface-cream);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(251, 249, 244, 0.3);
+  padding-bottom: 4px;
+  margin-top: var(--spacing-xl);
+  cursor: pointer;
+  letter-spacing: 0.1em;
+}
+
+.begin-masterclass-link span {
+  margin-left: var(--spacing-sm);
+  transition: transform 0.3s;
+}
+
+.begin-masterclass-link:hover {
+  border-color: var(--terracotta-accent);
+}
+
+.begin-masterclass-link:hover span {
+  transform: translateY(4px);
+}
+
+/* --- Module 1: Understanding Light Intensity --- */
+.light-module-1 {
+  padding: var(--spacing-xxl) var(--spacing-lg);
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.light-module-1-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+  align-items: center;
+}
+
+.light-meter-wrapper {
+  position: relative;
+}
+
+.light-meter-img {
+  aspect-ratio: 4/5;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.lux-badge {
+  position: absolute;
+  bottom: -24px;
+  right: -24px;
+  width: 120px;
+  height: 120px;
+  background-color: var(--sage-highlight);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 4px solid var(--surface-cream);
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--deep-forest);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.light-module-1-text {
+  padding-top: var(--spacing-xl);
+}
+
+.module-kicker {
+  color: var(--terracotta-accent);
+  margin-bottom: var(--spacing-sm);
+}
+
+.light-intensity-features {
+  margin-top: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.light-feature-card {
+  display: flex;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background-color: var(--surface-container-lowest);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s;
+}
+
+.light-feature-card:hover {
+  transform: translateY(-4px);
+}
+
+.light-feature-card span {
+  color: var(--terracotta-accent);
+  font-size: 30px !important;
+}
+
+.light-feature-card h4 {
+  font-weight: 600;
+  color: var(--deep-forest);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* --- Module 2: The Endurance Zone --- */
+.light-module-2 {
+  background-color: var(--deep-forest);
+  color: var(--surface-cream);
+  padding: var(--spacing-xxl) var(--spacing-lg);
+}
+
+.light-module-2-container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.light-module-2-header {
+  text-align: center;
+  max-width: 768px;
+  margin: 0 auto var(--spacing-xxl);
+}
+
+.light-module-2-header p {
+  color: rgba(251, 249, 244, 0.8);
+}
+
+.endurance-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+.endurance-card {
+  background-color: var(--primary-container);
+  padding: var(--spacing-xl);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 0.3s;
+}
+
+.endurance-card:hover {
+  background-color: rgba(27, 48, 34, 0.8);
+}
+
+.endurance-card-img {
+  width: 100%;
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0.5rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.endurance-card h4 {
+  font-size: 24px;
+  margin-bottom: var(--spacing-md);
+}
+
+.endurance-card p {
+  color: rgba(251, 249, 244, 0.7);
+  margin-bottom: var(--spacing-lg);
+}
+
+.endurance-badge {
+  display: flex;
+  align-items: center;
+  color: var(--sage-highlight);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.endurance-badge span {
+  margin-right: var(--spacing-sm);
+}
+
+/* --- Module 3: Signs of Scorching --- */
+.light-module-3 {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: var(--spacing-xxl) var(--spacing-lg);
+}
+
+.light-module-3-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+
+.scorching-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.scorching-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.scorching-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background-color: var(--surface-container-high);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--terracotta-accent);
+  transition: background-color 0.3s;
+}
+
+.scorching-list-item:hover .scorching-icon-wrapper {
+  background-color: var(--secondary-container);
+}
+
+.scorching-list-item h5 {
+  font-weight: 600;
+  color: var(--deep-forest);
+  font-size: 14px;
+}
+
+.scorching-images-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+.scorching-img-1 {
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.scorching-img-2-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+.scorching-img-2 {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.pro-tip-card {
+  background-color: var(--sage-highlight);
+  border-radius: 0.75rem;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--deep-forest);
+}
+
+.pro-tip-card span {
+  font-size: 36px !important;
+  margin-bottom: var(--spacing-md);
+}
+
+.pro-tip-card h4 {
+  font-size: 24px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.pro-tip-card p {
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+/* --- Masterclass CTA --- */
+.masterclass-cta {
+  background-color: var(--surface-container-low);
+  padding: var(--spacing-xxl) var(--spacing-lg);
+}
+
+.masterclass-cta-container {
+  max-width: 896px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-badge-outer {
+  display: inline-block;
+  padding: var(--spacing-sm);
+  background-color: white;
+  border-radius: 9999px;
+  margin-bottom: var(--spacing-lg);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.cta-badge-inner {
+  background-color: var(--sage-highlight);
+  padding: 4px 16px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--deep-forest);
+}
+
+.masterclass-cta h2 {
+  font-size: 32px;
+  margin-bottom: var(--spacing-md);
+}
+
+.masterclass-cta p {
+  color: var(--on-surface-variant);
+  margin-bottom: var(--spacing-xl);
+}
+
+.cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  justify-content: center;
+}
+
+.enroll-btn {
+  background-color: var(--deep-forest);
+  color: var(--surface-cream);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: 9999px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  transition: background-color 0.3s;
+}
+
+.enroll-btn:hover {
+  background-color: var(--primary-container);
+}
+
+.explore-btn {
+  border: 1px solid var(--deep-forest);
+  color: var(--deep-forest);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: 9999px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.explore-btn:hover {
+  background-color: var(--deep-forest);
+  color: var(--surface-cream);
+}
+
+
+/* === Responsive Breakpoints (md: >= 768px) === */
+@media (min-width: 768px) {
+  .font-display-lg {
+    font-size: 64px;
+    letter-spacing: -0.02em;
+  }
+  
+  .font-headline-lg {
+    font-size: 48px;
+  }
+  
+  .font-headline-md {
+    font-size: 32px;
+  }
+  
+  .font-body-lg {
+    font-size: 18px;
+  }
+  
+  .font-body-md {
+    font-size: 16px;
+  }
+  
+  .font-label-md {
+    font-size: 14px;
+  }
+
+  .light-hero-kicker {
+    font-size: 14px;
+  }
+
+  .light-module-1-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  
+  .light-meter-wrapper {
+    grid-column: span 5;
+  }
+  
+  .lux-badge {
+    bottom: -24px;
+    right: -24px;
+    width: 128px;
+    height: 128px;
+  }
+  
+  .light-module-1-text {
+    grid-column: span 7;
+    padding-top: 0;
+    padding-left: var(--spacing-xl);
+  }
+
+  .endurance-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .light-module-3-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  
+  .scorching-list-col {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .scorching-images-col {
+    grid-column: span 6;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .scorching-img-1 {
+    height: 100%;
+  }
+  
+  .scorching-img-2-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .scorching-img-2 {
+    height: calc(50% - 8px);
+  }
+  
+  .pro-tip-card {
+    height: calc(50% - 8px);
+  }
+
+  .masterclass-cta h2 {
+    font-size: 64px;
+    font-style: italic;
+  }
+
+  .cta-buttons {
+    flex-direction: row;
+  }
+}
