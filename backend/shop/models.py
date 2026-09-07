@@ -28,6 +28,7 @@ class PlantProduct(models.Model):
     name = models.CharField(max_length=100)
     common_name = models.CharField(max_length=150)
     price = models.DecimalField(max_digits=6, decimal_places=2)
+    stock = models.PositiveIntegerField(default=10)
     size = models.CharField(max_length=20, choices=SIZE_CHOICES, default='Medium')
     light_requirement = models.CharField(max_length=50, choices=LIGHT_CHOICES, default='Low Light')
     feature = models.CharField(max_length=50, choices=FEATURE_CHOICES, default='Air Purifying')

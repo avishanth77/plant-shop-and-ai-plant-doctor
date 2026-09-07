@@ -11,4 +11,7 @@ urlpatterns = [
     path('api/orders/<int:order_id>/', views.order_detail, name='order-detail'),
     path('api/create-payment-intent/', views.create_payment_intent, name='create-payment-intent'),
     path('api/confirm-payment/', views.confirm_payment, name='confirm-payment'),
+    path('api/admin/orders/', views.admin_orders_list, name='admin-orders-list'),
+    path('api/admin/orders/<int:order_id>/status/', views.admin_update_order_status, name='admin-order-status'),
+    path('api/admin/stats/', views.admin_store_stats, name='admin-store-stats'),
 ]

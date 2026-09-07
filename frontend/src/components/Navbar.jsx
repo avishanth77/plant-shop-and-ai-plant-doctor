@@ -6,7 +6,7 @@ import '../styles/navbar.css';
 
 export default function Navbar() {
   const location = useLocation();
-  const { isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const { itemCount } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef(null);
@@ -61,7 +61,12 @@ export default function Navbar() {
           </Link>
           {isAuthenticated ? (
             <div className="user-menu">
-              <Link to="/orders" className="action-btn">
+              {user && (user.is_staff || user.is_superuser) && (
+                <Link to="/admin-dashboard" className="action-btn" title="Admin Portal">
+                  <span className="material-symbols-outlined" style={{ color: '#2e7d32' }}>admin_panel_settings</span>
+                </Link>
+              )}
+              <Link to="/orders" className="action-btn" title="Orders">
                 <span className="material-symbols-outlined">receipt_long</span>
               </Link>
               <button className="action-btn" onClick={logout} title="Logout">
@@ -101,6 +106,11 @@ export default function Navbar() {
             </Link>
             {isAuthenticated ? (
               <>
+                {user && (user.is_staff || user.is_superuser) && (
+                  <Link to="/admin-dashboard" className="mobile-action-btn" onClick={close} title="Admin Portal">
+                    <span className="material-symbols-outlined" style={{ color: '#2e7d32' }}>admin_panel_settings</span>
+                  </Link>
+                )}
                 <Link to="/orders" className="mobile-action-btn" onClick={close}>
                   <span className="material-symbols-outlined">receipt_long</span>
                 </Link>

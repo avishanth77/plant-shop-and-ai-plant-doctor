@@ -67,4 +67,6 @@ class ProfileSerializer(serializers.ModelSerializer):
             "city",
             "country",
             "profile_image",
+            "is_staff",
+            "is_superuser",
         ]

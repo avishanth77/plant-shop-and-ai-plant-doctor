@@ -33,14 +33,17 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
 class OrderSerializer(serializers.ModelSerializer):
     items = OrderItemSerializer(many=True, read_only=True)
+    user_username = serializers.CharField(source='user.username', read_only=True)
+    user_email = serializers.CharField(source='user.email', read_only=True)
 
     class Meta:
         model = Order
         fields = [
-            'id', 'user', 'status', 'subtotal', 'shipping', 'tax',
+            'id', 'user', 'user_username', 'user_email', 'status', 'subtotal', 'shipping', 'tax',
             'total', 'payment_method', 'shipping_address', 'created_at', 'updated_at', 'items'
         ]
         read_only_fields = ['user', 'status', 'created_at', 'updated_at']
+
 
 
 class OrderCreateSerializer(serializers.Serializer):

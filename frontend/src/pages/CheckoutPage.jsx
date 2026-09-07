@@ -46,15 +46,6 @@ function CheckoutForm() {
     navigate(`/order-confirmation/${data.id}`);
   };
 
-  const placeMockCardOrder = async () => {
-    const { data } = await api.post('/api/orders/create/', {
-      shipping_address: shippingAddress,
-      payment_method: 'card',
-    });
-    await fetchCart();
-    navigate(`/order-confirmation/${data.id}`);
-  };
-
   const payWithStripe = async () => {
     if (!stripe || !elements) return;
 
@@ -87,8 +78,6 @@ function CheckoutForm() {
     try {
       if (paymentMethod === 'cod') {
         await placeCodOrder();
-      } else if (paymentMethod === 'card_mock') {
-        await placeMockCardOrder();
       } else {
         await payWithStripe();
       }
@@ -202,18 +191,6 @@ function CheckoutForm() {
                 </label>
               )}
 
-              <label className={`payment-option ${paymentMethod === 'card_mock' ? 'selected' : ''}`}>
-                <input type="radio" name="payment" value="card_mock"
-                  checked={paymentMethod === 'card_mock'} onChange={() => setPaymentMethod('card_mock')} />
-                <div className="payment-option-content">
-                  <span className="material-symbols-outlined">credit_score</span>
-                  <div>
-                    <strong>Test Card (Demo)</strong>
-                    <p>Use fake card details for testing</p>
-                  </div>
-                </div>
-              </label>
-
               {paymentMethod === 'card_stripe' && (
                 <div className="stripe-card-wrapper">
                   <CardElement
@@ -231,39 +208,6 @@ function CheckoutForm() {
                 </div>
               )}
 
-              {paymentMethod === 'card_mock' && (
-                <div className="mock-card-details">
-                  <p className="mock-card-hint">
-                    Use any of these test card numbers for demo:
-                  </p>
-                  <div className="mock-card-numbers">
-                    <code>4242 4242 4242 4242</code> — Visa (success)
-                    <br />
-                    <code>4000 0025 0000 3155</code> — 3D Secure auth
-                    <br />
-                    <code>4000 0000 0000 0002</code> — Declined
-                  </div>
-                  <div className="mock-card-fields">
-                    <div className="form-group">
-                      <label>Card Number</label>
-                      <input type="text" className="form-input" placeholder="4242 4242 4242 4242" disabled />
-                    </div>
-                    <div className="form-row-inner">
-                      <div className="form-group">
-                        <label>Expiry</label>
-                        <input type="text" className="form-input" placeholder="12/28" disabled />
-                      </div>
-                      <div className="form-group">
-                        <label>CVV</label>
-                        <input type="text" className="form-input" placeholder="123" disabled />
-                      </div>
-                    </div>
-                  </div>
-                  <p className="mock-card-note">
-                    This is a simulated payment. The order will be created without a real charge.
-                  </p>
-                </div>
-              )}
             </div>
 
             <button type="submit" className="pay-button"

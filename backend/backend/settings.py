@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "shop",
     "accounts",
     "orders",
+    "plant_doctor",
 ]
 
 MIDDLEWARE = [

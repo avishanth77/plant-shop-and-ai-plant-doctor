@@ -19,8 +19,11 @@ import CheckoutPage from '../pages/CheckoutPage';
 import OrderConfirmation from '../pages/OrderConfirmation';
 import OrderHistory from '../pages/OrderHistory';
 import ProductDetail from '../pages/ProductDetail';
+import PlantDoctorPage from '../pages/PlantDoctorPage';
+import AdminDashboardPage from '../pages/AdminDashboardPage';
 
 export default function AppRoutes() {
+
   return (
     <Routes>
       <Route path="/" element={<HomeView />} />
@@ -28,6 +31,7 @@ export default function AppRoutes() {
       <Route path="/care" element={<Plantcare />} />
       <Route path="/pest" element={<PestManagement />} />
       <Route path="/story" element={<OurStory />} />
+      <Route path="/doctor" element={<PlantDoctorPage />} />
 
       <Route path="/care/watering" element={<WateringGuide />} />
       <Route path="/care/light" element={<LightDynamicsGuide />} />
@@ -43,6 +47,8 @@ export default function AppRoutes() {
       <Route path="/order-confirmation/:orderId" element={<OrderConfirmation />} />
       <Route path="/orders" element={<OrderHistory />} />
       <Route path="/product/:id" element={<ProductDetail />} />
+      <Route path="/admin" element={<AdminDashboardPage />} />
+      <Route path="/admin-dashboard" element={<AdminDashboardPage />} />
     </Routes>
   );
 }

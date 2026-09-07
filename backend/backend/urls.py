@@ -26,6 +26,7 @@ urlpatterns = [
     path('', include('shop.urls')),
     path('api/auth/', include('accounts.urls')),
     path('', include('orders.urls')),
+    path('', include('plant_doctor.urls')),
 ]
 
 # Append static media routing parameters during development local hosts

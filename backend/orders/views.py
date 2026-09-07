@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from django.db import IntegrityError
+from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404
 
 from .models import Cart, CartItem, Order, OrderItem
@@ -277,3 +278,92 @@ def confirm_payment(request):
             {'error': str(e)},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
+
+
+@api_view(['GET'])
+def admin_orders_list(request):
+    """
+    GET /api/admin/orders/
+    Returns all customer orders with filtering by status and search.
+    Requires staff/admin privileges.
+    """
+    if not (request.user and request.user.is_authenticated and (request.user.is_staff or request.user.is_superuser)):
+        return Response(
+            {"error": "Unauthorized. Staff or admin privileges required."},
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    orders = Order.objects.all().select_related('user').prefetch_related('items')
+
+    status_filter = request.GET.get('status', '').strip().lower()
+    if status_filter and status_filter != 'all':
+        orders = orders.filter(status=status_filter)
+
+    search_query = request.GET.get('search', '').strip()
+    if search_query:
+        orders = orders.filter(
+            Q(id__icontains=search_query) |
+            Q(user__username__icontains=search_query) |
+            Q(user__email__icontains=search_query)
+        )
+
+    serializer = OrderSerializer(orders, many=True)
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(['PATCH'])
+def admin_update_order_status(request, order_id):
+    """
+    PATCH /api/admin/orders/<int:order_id>/status/
+    Updates the fulfillment status of an order.
+    Payload: { "status": "shipped" }
+    Requires staff/admin privileges.
+    """
+    if not (request.user and request.user.is_authenticated and (request.user.is_staff or request.user.is_superuser)):
+        return Response(
+            {"error": "Unauthorized. Staff or admin privileges required."},
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    order = get_object_or_404(Order, id=order_id)
+    new_status = request.data.get('status', '').strip().lower()
+    valid_statuses = [choice[0] for choice in Order.STATUS_CHOICES]
+
+    if new_status not in valid_statuses:
+        return Response(
+            {"error": f"Invalid status '{new_status}'. Allowed values: {', '.join(valid_statuses)}"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    order.status = new_status
+    order.save()
+    return Response(OrderSerializer(order).data, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def admin_store_stats(request):
+    """
+    GET /api/admin/stats/
+    Returns overview KPIs for the admin dashboard.
+    """
+    if not (request.user and request.user.is_authenticated and (request.user.is_staff or request.user.is_superuser)):
+        return Response(
+            {"error": "Unauthorized. Staff or admin privileges required."},
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    total_plants = PlantProduct.objects.count()
+    total_orders = Order.objects.count()
+    revenue_agg = Order.objects.exclude(status='cancelled').aggregate(total=Sum('total'))
+    total_revenue = float(revenue_agg['total']) if revenue_agg['total'] else 0.0
+    pending_orders = Order.objects.filter(status__in=['pending', 'confirmed', 'processing']).count()
+    delivered_orders = Order.objects.filter(status='delivered').count()
+
+    return Response({
+        "total_plants": total_plants,
+        "total_orders": total_orders,
+        "total_revenue": total_revenue,
+        "pending_orders": pending_orders,
+        "delivered_orders": delivered_orders,
+    }, status=status.HTTP_200_OK)
+
