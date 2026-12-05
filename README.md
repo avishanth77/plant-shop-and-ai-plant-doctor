@@ -1,5 +1,4 @@
-#
-Plant Health & E-Commerce Platform
+#Plant Health & E-Commerce Platform
 
 A full-stack plant e-commerce and AI-powered plant health diagnosis platform built with Django REST Framework and React (Vite).
 
